@@ -1,0 +1,1064 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NailArtStudio - Catalog, Ratings & Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        @keyframes bounceSlow {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+.animate-bounce-slow {
+    animation: bounceSlow 3.5s ease-in-out infinite;
+}
+        .scrollbar-none::-webkit-scrollbar { display: none; }
+        .scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-pink-50 text-gray-800 font-sans min-h-screen flex flex-col antialiased">
+
+
+      <header class="bg-white shadow-sm sticky top-0 z-40 border-b border-pink-100">
+        <div class="container mx-auto px-4 py-3 md:py-4 flex flex-col sm:flex-row justify-between items-center gap-3">
+            
+            <div class="flex items-center space-x-2 cursor-pointer w-full sm:w-auto justify-between sm:justify-start" onclick="resetToCatalog()">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-hand-sparkles text-pink-500 text-xl md:text-2xl"></i>
+                    <h1 class="text-lg md:text-xl font-bold tracking-wide text-pink-600">NailArtStudio</h1>
+                </div>
+                <div class="sm:hidden text-gray-400 text-[10px] bg-pink-50 px-2 py-1 rounded-md font-mono">
+                    <i class="fas fa-mobile-alt mr-1"></i>Mobile View
+                </div>
+            </div>
+            <body>
+<!-- WHATSAPP SMART WIDGET 2026 EDITION -->
+<div class="fixed bottom-6 right-6 z-50 flex flex-col items-end font-sans selection:bg-pink-500/20">
+    
+    <!-- Jendela Chat Jernih (Glassmorphism Effect) -->
+    <div id="smartWaWindow" class="hidden opacity-0 scale-95 translate-y-4 transition-all duration-300 origin-bottom-right bg-white/85 backdrop-blur-xl w-[340px] rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.15)] border border-white/40 overflow-hidden mb-4">
+        
+        <!-- Header Minimalis Modern -->
+        <div class="bg-gradient-to-br from-gray-900 to-gray-800 p-4 text-white flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="relative">
+                    <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-emerald-400 to-teal-500 flex items-center justify-center text-sm shadow-inner text-white">
+                        <i class="fas fa-sparkles animate-pulse"></i>
+                    </div>
+                    <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-emerald-500 border-2 border-white rounded-full"></span>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold tracking-wide">Asisten Haristore</h4>
+                    <p class="text-[9px] text-emerald-400 font-medium">Online • Balas Instan</p>
+                </div>
+            </div>
+            <button onclick="toggleSmartWa()" class="w-6 h-6 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition">
+                <i class="fas fa-times text-xs opacity-80"></i>
+            </button>
+        </div>
+
+        <!-- Area Obrolan Interaktif -->
+        <div class="p-4 bg-gray-50/50 space-y-4">
+            <!-- Pesan Pembuka Otomatis -->
+            <div class="bg-white p-3 rounded-2xl rounded-tl-none shadow-sm max-w-[90%] border border-gray-100">
+                <p class="text-xs text-gray-700 leading-relaxed font-medium">
+                    Halo Kak! Selamat datang di **HARISTORE**. Agar admin bisa langsung memberikan jawaban cepat, silakan **pilih topik pertanyaan** Anda di bawah ini:
+                </p>
+            </div>
+
+            <!-- Opsi Interaktif (Quick Chips) 2026 UX Trend -->
+            <div class="flex flex-col gap-2 pt-1">
+                <button onclick="selectTopic('Tanya Stok & Katalog')" class="w-full text-left px-3 py-2 bg-white hover:bg-emerald-50 text-gray-700 hover:text-emerald-700 rounded-xl border border-gray-200 hover:border-emerald-300 text-xs font-semibold transition flex items-center justify-between group">
+                    <span>💅 Tanya Desain & Stok Katalog</span>
+                    <i class="fas fa-chevron-right text-[10px] opacity-0 group-hover:opacity-100 transition-all"></i>
+                </button>
+                <button onclick="selectTopic('Konfirmasi Pembayaran')" class="w-full text-left px-3 py-2 bg-white hover:bg-emerald-50 text-gray-700 hover:text-emerald-700 rounded-xl border border-gray-200 hover:border-emerald-300 text-xs font-semibold transition flex items-center justify-between group">
+                    <span>💰 Konfirmasi Pembayaran / QRIS</span>
+                    <i class="fas fa-chevron-right text-[10px] opacity-0 group-hover:opacity-100 transition-all"></i>
+                </button>
+                <button onclick="selectTopic('Komplain & Bantuan')" class="w-full text-left px-3 py-2 bg-white hover:bg-red-50 text-gray-700 hover:text-red-700 rounded-xl border border-gray-200 hover:border-red-300 text-xs font-semibold transition flex items-center justify-between group">
+                    <span>⚠️ Kendala Transaksi / Komplain</span>
+                    <i class="fas fa-chevron-right text-[10px] opacity-0 group-hover:opacity-100 transition-all"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Footer Pengalihan -->
+        <div class="px-4 py-2.5 bg-white border-t border-gray-100 text-center">
+            <p class="text-[9px] text-gray-400 font-medium">Sistem terenkripsi otomatis langsung ke WhatsApp resmi.</p>
+        </div>
+    </div>
+
+    <!-- Tombol Utama Mengambang (Floating Action Button) -->
+    <button onclick="toggleSmartWa()" id="smartWaBtn"
+       class="w-14 h-14 bg-gradient-to-tr from-gray-900 to-gray-800 text-white rounded-full flex items-center justify-center text-xl shadow-[0_10px_30px_rgba(0,0,0,0.2)] hover:scale-105 active:scale-95 transition-all duration-300 relative group">
+        
+        <!-- Gelombang Glowing Lembut di Belakang Tombol -->
+        <span class="absolute inset-0 rounded-full bg-emerald-500/20 animate-ping pointer-events-none"></span>
+        
+        <!-- Indikator Notifikasi Merah Kecil (Menarik Perhatian) -->
+        <span id="waNotifDot" class="absolute top-0 right-0 w-3.5 h-3.5 bg-rose-500 rounded-full border-2 border-white text-[8px] font-bold flex items-center justify-center text-white">1</span>
+        
+        <!-- Ikon Dinamis -->
+        <i id="smartWaIcon" class="fas fa-headset"></i>
+    </button>
+</div>
+            <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v833ccba57c9e4d2798f2e76cebdd09a11778172276447" integrity="sha512-57MDmcccJXYtNnH+ZiBwzC4jb2rvgVCEokYN+L/nLlmO8rfYT/gIpW2A569iJ/3b+0UEasghjuZH/ma3wIs/EQ==" data-cf-beacon='{"version":"2024.11.0","token":"e3c1c9af36de41759418005494a48906","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+            
+
+            
+            <div class="flex items-center justify-between sm:justify-end space-x-2 md:space-x-3 w-full sm:w-auto border-t sm:border-t-0 pt-2 sm:pt-0 border-pink-50">
+                <div class="relative">
+                    <button onclick="toggleAnnounceMenu(event)" id="btnAnnounceMenu" class="bg-blue-50 text-blue-700 hover:bg-blue-100 px-3 py-1.5 md:py-2 rounded-full text-xs font-bold transition flex items-center space-x-1.5 ring-1 ring-blue-200 relative">
+                        <i class="fas fa-bullhorn text-blue-500"></i>
+                        <span class="hidden md:inline">Info</span> Toko
+                        <i class="fas fa-chevron-down text-[9px] opacity-70"></i>
+                        <span class="absolute -top-1 -right-1 flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
+                        </span>
+                    </button>
+                    
+                    <div id="announceDropdown" class="absolute right-0 mt-2 w-72 bg-white rounded-2xl shadow-xl border border-blue-100 hidden z-50 overflow-hidden transform origin-top-right transition-all duration-200">
+                        <div class="bg-gradient-to-r from-blue-600 to-indigo-600 p-3 text-white flex justify-between items-center">
+                            <h4 class="font-bold text-xs uppercase tracking-wider flex items-center"><i class="fas fa-bell mr-1.5"></i> Pengumuman Toko</h4>
+                            <span class="text-[9px] bg-white/20 px-2 py-0.5 rounded-full">Baru</span>
+                        </div>
+                        <div class="p-2 divide-y divide-gray-100 max-h-80 overflow-y-auto">
+                            <div class="p-3 hover:bg-blue-50/30 rounded-xl transition">
+                                <div class="flex justify-between items-center mb-1">
+                                    <span class="text-[9px] bg-amber-100 text-amber-800 font-bold px-2 py-0.5 rounded">Penting</span>
+                                    <span class="text-[9px] text-gray-400 font-mono">08 Juni 2026</span>
+                                </div>
+                                <p class="text-xs font-bold text-gray-800">Jadwal Operasional Libur</p>
+                                <p class="text-[11px] text-gray-500 mt-0.5 leading-relaxed">Toko akan libur sementara pada tanggal 15-17 Juni. Semua pesanan sebelum tanggal tersebut tetap dikirim normal.</p>
+                            </div>
+                            <div class="p-3 hover:bg-blue-50/30 rounded-xl transition">
+                                <div class="flex justify-between items-center mb-1">
+                                    <span class="text-[9px] bg-green-100 text-green-800 font-bold px-2 py-0.5 rounded">Info Kirim</span>
+                                    <span class="text-[9px] text-gray-400 font-mono">05 Juni 2026</span>
+                                </div>
+                                <p class="text-xs font-bold text-gray-800">Layanan J&T Cargo Aktif</p>
+                                <p class="text-[11px] text-gray-500 mt-0.5 leading-relaxed">Kini Anda bisa memilih pengiriman cargo untuk pembelian grosir atau paket kuku palsu di atas 50 pcs agar ongkir lebih hemat.</p>
+                            </div>
+                        </div>
+                        <div class="bg-gray-50 p-2 text-center border-t border-gray-100">
+                            <p class="text-[10px] text-gray-400">Hubungi Admin jika ada pertanyaan</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="searchWrapper" class="relative flex-grow sm:flex-grow-0 w-full sm:w-36 md:w-48">
+                    <input type="text" id="searchInput" placeholder="Cari desain kuku..." 
+                        class="w-full pl-9 pr-4 py-1.5 md:py-2 rounded-full border border-pink-200 focus:outline-none focus:ring-2 focus:ring-pink-400 bg-pink-50/50 text-xs">
+                    <i class="fas fa-search absolute left-3 top-2.5 md:top-3 text-gray-400 text-xs"></i>
+                </div>
+                
+                <button id="btnToggleView" onclick="toggleView()" class="bg-pink-600 text-white px-3 md:px-4 py-1.5 md:py-2 rounded-full text-xs font-medium hover:bg-pink-700 transition flex items-center space-x-1.5 whitespace-nowrap shadow-sm">
+                    <i class="fas fa-chart-line text-[10px] md:text-xs"></i>
+                    <span id="btnText">Dashboard Admin</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="catalogView" class="container mx-auto px-3 md:px-4 py-4 md:py-6 flex-grow">
+        <div class="bg-gradient-to-r from-pink-400 to-rose-400 text-white rounded-2xl p-5 md:p-6 mb-6 md:mb-8 shadow-md">
+            <h2 class="text-lg md:text-2xl font-bold mb-1 md:mb-2">Temukan Inspirasi Nail Art-mu!</h2>
+            <p class="text-[11px] md:text-sm opacity-90 max-w-md">Klik template favoritmu untuk melihat detail produk, memberikan rating, atau langsung melakukan transaksi aman.</p>
+        </div>
+<div class="relative rounded-2xl overflow-hidden shadow-md h-40 md:h-64 mb-6 md:mb-8 group">
+    
+    <div id="sliderContainer" class="w-full h-full relative">
+        
+        <div class="slide-item absolute inset-0 w-full h-full opacity-100 transition-opacity duration-1000 ease-in-out">
+            <div class="absolute inset-0 bg-gradient-to-r from-black/60 via-black/30 to-transparent z-10"></div>
+            <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?q=80&w=1200&auto=format&fit=crop" class="w-full h-full object-cover" alt="Promo 1">
+            <div class="absolute bottom-4 left-4 md:bottom-8 md:left-8 z-20 text-white max-w-xs md:max-w-md">
+                <span class="bg-pink-600 text-[9px] md:text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">New Release</span>
+                <h2 class="text-base md:text-2xl font-black mt-1 md:mt-2 shadow-sm">Koleksi Soft Pastel Marble</h2>
+                <p class="text-[10px] md:text-sm opacity-90 mt-0.5 line-clamp-2">Sentuhan desain marmer premium yang lembut untuk kuku tampak mewah dan natural sehari-hari.</p>
+            </div>
+        </div>
+
+        <div class="slide-item absolute inset-0 w-full h-full opacity-0 transition-opacity duration-1000 ease-in-out pointer-events-none">
+            <div class="absolute inset-0 bg-gradient-to-r from-black/60 via-black/30 to-transparent z-10"></div>
+            <img src="https://images.unsplash.com/photo-1632345031435-8797b2d58045?q=80&w=1200&auto=format&fit=crop" class="w-full h-full object-cover" alt="Promo 2">
+            <div class="absolute bottom-4 left-4 md:bottom-8 md:left-8 z-20 text-white max-w-xs md:max-w-md">
+                <span class="bg-amber-500 text-[9px] md:text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Special Offer</span>
+                <h2 class="text-base md:text-2xl font-black mt-1 md:mt-2 shadow-sm">Glitz & Glam Luxury</h2>
+                <p class="text-[10px] md:text-sm opacity-90 mt-0.5 line-clamp-2">Dapatkan potongan harga hingga 20% untuk semua pengerjaan tipe glitter sepanjang bulan Juni 2026!</p>
+            </div>
+        </div>
+
+        <div class="slide-item absolute inset-0 w-full h-full opacity-0 transition-opacity duration-1000 ease-in-out pointer-events-none">
+            <div class="absolute inset-0 bg-gradient-to-r from-black/60 via-black/30 to-transparent z-10"></div>
+            <img src="https://images.unsplash.com/photo-1607779097040-26e80aa78e66?q=80&w=1200&auto=format&fit=crop" class="w-full h-full object-cover" alt="Promo 3">
+            <div class="absolute bottom-4 left-4 md:bottom-8 md:left-8 z-20 text-white max-w-xs md:max-w-md">
+                <span class="bg-purple-600 text-[9px] md:text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Trending</span>
+                <h2 class="text-base md:text-2xl font-black mt-1 md:mt-2 shadow-sm">Cherry Blossom French</h2>
+                <p class="text-[10px] md:text-sm opacity-90 mt-0.5 line-clamp-2">Gaya klasik perancis berpadu dengan lukisan kelopak bunga sakura yang anggun.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <button onclick="moveSlide(-1)" class="absolute left-2 top-1/2 -translate-y-1/2 z-30 bg-white/20 backdrop-blur-md text-white hover:bg-white/40 w-7 h-7 md:w-10 md:h-10 rounded-full flex items-center justify-center transition opacity-0 group-hover:opacity-100 shadow-sm text-xs md:text-sm">
+        <i class="fas fa-chevron-left"></i>
+    </button>
+    <button onclick="moveSlide(1)" class="absolute right-2 top-1/2 -translate-y-1/2 z-30 bg-white/20 backdrop-blur-md text-white hover:bg-white/40 w-7 h-7 md:w-10 md:h-10 rounded-full flex items-center justify-center transition opacity-0 group-hover:opacity-100 shadow-sm text-xs md:text-sm">
+        <i class="fas fa-chevron-right"></i>
+    </button>
+
+    <div id="slideDots" class="absolute bottom-3 right-4 z-30 flex space-x-1.5">
+        <button onclick="jumpToSlide(0)" class="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-white transition-all duration-300"></button>
+        <button onclick="jumpToSlide(1)" class="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-white/50 transition-all duration-300"></button>
+        <button onclick="jumpToSlide(2)" class="w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-white/50 transition-all duration-300"></button>
+    </div>
+</div>
+        <section class="mb-5 md:mb-6">
+            <h3 class="text-xs md:text-sm font-bold uppercase tracking-wider mb-3 text-gray-500">Kategori Populer</h3>
+            <div class="flex space-x-2 overflow-x-auto pb-1 scrollbar-none snap-x" id="categoryContainer"></div>
+        </section>
+
+        <section>
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xs md:text-sm font-bold text-gray-600 uppercase tracking-wider" id="galleryTitle">Semua Desain</h3>
+                <span class="text-[11px] md:text-xs text-gray-500 bg-white px-2.5 py-1 rounded-full shadow-sm" id="itemCount">0 Desain</span>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-5" id="nailArtGrid"></div>
+        </section>
+    </main>
+    <main id="dashboardView" class="container mx-auto px-3 md:px-4 py-4 md:py-6 flex-grow hidden">
+        <div class="mb-5 md:mb-6 flex justify-between items-center">
+            <div>
+                <h2 class="text-lg md:text-2xl font-bold text-gray-800">Dashboard Analisis & Penjualan</h2>
+                <p class="text-[11px] md:text-xs text-gray-500">Kelola pesanan masuk dari pelanggan dan tambah koleksi produk Anda.</p>
+            </div>
+            <div class="hidden sm:block text-gray-400 text-xs bg-white border border-pink-100 px-3 py-1.5 rounded-xl font-mono shadow-sm">
+                <i class="fas fa-desktop mr-1.5 text-pink-500"></i>PC Monitor Mode
+            </div>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 mb-6 md:mb-8">
+            <div class="bg-white p-3.5 md:p-5 rounded-2xl border border-pink-100 shadow-sm flex items-center justify-between">
+                <div>
+                    <p class="text-[10px] md:text-xs font-medium text-gray-400 uppercase">Total Pendapatan</p>
+                    <p class="text-base md:text-xl font-bold text-gray-800 mt-0.5 md:mt-1" id="dashRevenue">Rp 0</p>
+                </div>
+                <div class="w-8 h-8 md:w-12 md:h-12 bg-green-100 text-green-600 rounded-xl flex items-center justify-center text-sm md:text-xl"><i class="fas fa-wallet"></i></div>
+            </div>
+            <div class="bg-white p-3.5 md:p-5 rounded-2xl border border-pink-100 shadow-sm flex items-center justify-between">
+                <div>
+                    <p class="text-[10px] md:text-xs font-medium text-gray-400 uppercase">Pesanan Sukses</p>
+                    <p class="text-base md:text-xl font-bold text-gray-800 mt-0.5 md:mt-1" id="dashOrders">0</p>
+                </div>
+                <div class="w-8 h-8 md:w-12 md:h-12 bg-pink-100 text-pink-600 rounded-xl flex items-center justify-center text-sm md:text-xl"><i class="fas fa-shopping-bag"></i></div>
+            </div>
+            <div class="bg-white p-3.5 md:p-5 rounded-2xl border border-pink-100 shadow-sm flex items-center justify-between">
+                <div>
+                    <p class="text-[10px] md:text-xs font-medium text-gray-400 uppercase">Total Produk</p>
+                    <p class="text-base md:text-xl font-bold text-gray-800 mt-0.5 md:mt-1" id="dashProducts">0</p>
+                </div>
+                <div class="w-8 h-8 md:w-12 md:h-12 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-sm md:text-xl"><i class="fas fa-boxes"></i></div>
+            </div>
+            <div class="bg-white p-3.5 md:p-5 rounded-2xl border border-pink-100 shadow-sm flex items-center justify-between">
+                <div>
+                    <p class="text-[10px] md:text-xs font-medium text-gray-400 uppercase">Konversi Klik</p>
+                    <p class="text-base md:text-xl font-bold text-gray-800 mt-0.5 md:mt-1">14.2%</p>
+                </div>
+                <div class="w-8 h-8 md:w-12 md:h-12 bg-purple-100 text-purple-600 rounded-xl flex items-center justify-center text-sm md:text-xl"><i class="fas fa-chart-bar"></i></div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 md:gap-6 items-start mb-8">
+            <div class="bg-white p-4 md:p-5 rounded-2xl border border-pink-100 shadow-sm">
+                <div class="flex items-center space-x-2 border-b border-gray-100 pb-3 mb-4">
+                    <i class="fas fa-plus-circle text-pink-500 text-base"></i>
+                    <h3 class="font-bold text-sm text-gray-700">Tambah Produk Baru</h3>
+                </div>
+                <form id="addProductForm" onsubmit="handleInitialProductSubmit(event)" class="space-y-3.5 text-xs">
+                    <div>
+                        <label class="block font-semibold text-gray-500 mb-1 uppercase text-[10px]">Nama Desain Nail Art</label>
+                        <input type="text" id="inputTitle" required placeholder="Contoh: Aurora Pearl Shine" 
+                            class="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs focus:outline-none focus:ring-2 focus:ring-pink-400 bg-gray-50/50">
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-gray-500 mb-1 uppercase text-[10px]">Kategori</label>
+                        <select id="inputCategory" required 
+                            class="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs focus:outline-none focus:ring-2 focus:ring-pink-400 bg-gray-50/50">
+                            <option value="Minimalist">Minimalist</option>
+                            <option value="Glitter">Glitter</option>
+                            <option value="Floral">Floral</option>
+                            <option value="Y2K">Y2K</option>
+                            <option value="Luxury">Luxury</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-gray-500 mb-1 uppercase text-[10px]">Harga (Rupiah)</label>
+                        <input type="number" id="inputPrice" required placeholder="Contoh: 85000" 
+                            class="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs focus:outline-none focus:ring-2 focus:ring-pink-400 bg-gray-50/50">
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-gray-500 mb-1 uppercase text-[10px]">URL Tautan Gambar</label>
+                        <input type="url" id="inputImage" required placeholder="https://example.com/nailart.jpg" 
+                            class="w-full px-3 py-2 rounded-xl border border-gray-200 text-xs focus:outline-none focus:ring-2 focus:ring-pink-400 bg-gray-50/50">
+                    </div>
+                    <button type="submit" class="w-full bg-pink-600 hover:bg-pink-700 text-white font-semibold py-2.5 rounded-xl transition shadow-md shadow-pink-100 flex items-center justify-center space-x-2 text-xs">
+                        <i class="fas fa-save"></i>
+                        <span>Simpan ke Katalog</span>
+                    </button>
+                </form>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-pink-100 shadow-sm overflow-hidden lg:col-span-2">
+                <div class="p-4 border-b border-gray-100 flex justify-between items-center bg-gray-50/50">
+                    <h3 class="font-bold text-xs md:text-sm text-gray-700">Riwayat Pesanan Terbaru</h3>
+                    <span class="text-[10px] bg-pink-100 text-pink-700 font-semibold px-2 py-0.5 rounded-full">Real-time</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs min-w-[500px] md:min-w-full">
+                        <thead class="bg-gray-50 text-gray-500 uppercase text-[9px] md:text-[10px] tracking-wider border-b border-gray-100">
+                            <tr>
+                                <th class="py-3 px-4">ID Invoice</th>
+                                <th class="py-3 px-4">Produk / Desain</th>
+                                <th class="py-3 px-4">Harga</th>
+                                <th class="py-3 px-4">Metode</th>
+                                <th class="py-3 px-4">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orderTableBody" class="divide-y divide-gray-100 text-gray-700 font-sans"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="paymentModal" class="fixed inset-0 z-50 overflow-y-auto hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 md:p-4">
+        <div class="bg-white rounded-2xl max-w-sm md:max-w-md w-full overflow-hidden shadow-2xl transform transition-all animate-fade-in mx-2">
+            <div class="bg-gradient-to-r from-pink-500 to-rose-500 p-3.5 text-white flex justify-between items-center">
+                <h3 class="font-bold text-xs md:text-sm flex items-center space-x-2">
+                    <i class="fas fa-credit-card"></i>
+                    <span>Detail & Pembayaran</span>
+                </h3>
+                <button onclick="closePaymentModal()" class="text-white/80 hover:text-white text-base"><i class="fas fa-times"></i></button>
+            </div>
+            
+            <div class="p-4 md:p-5 text-xs">
+                <div class="flex flex-col space-y-2 p-2.5 bg-pink-50/50 rounded-xl border border-pink-100 mb-3.5">
+                    <div class="w-full h-32 md:h-40 overflow-hidden rounded-lg border border-pink-200">
+                        <img id="modalProductImg" src="" alt="" class="w-full h-full object-cover">
+                    </div>
+                    <div class="flex justify-between items-start pt-1">
+                        <div class="min-w-0 flex-grow pr-2">
+                            <h4 id="modalProductTitle" class="font-bold text-gray-800 text-sm md:text-base truncate">Nama Produk</h4>
+                            <p id="modalProductCategory" class="text-[9px] md:text-[10px] text-pink-600 font-semibold uppercase tracking-wider">Kategori</p>
+                        </div>
+                        <p id="modalProductPrice" class="text-sm md:text-base font-black text-pink-600 whitespace-nowrap">Rp 0</p>
+                    </div>
+                </div>
+
+                <div class="bg-white border border-gray-100 p-2.5 rounded-xl mb-3.5 text-center shadow-sm">
+                    <p class="text-[10px] md:text-xs font-semibold text-gray-500 mb-1">Berikan Rating Desain Ini:</p>
+                    <div class="flex justify-center space-x-2 text-xl md:text-2xl" id="starRatingContainer">
+                        <i class="far fa-star cursor-pointer text-amber-400 transition duration-100" onclick="setProductRating(1)"></i>
+                        <i class="far fa-star cursor-pointer text-amber-400 transition duration-100" onclick="setProductRating(2)"></i>
+                        <i class="far fa-star cursor-pointer text-amber-400 transition duration-100" onclick="setProductRating(3)"></i>
+                        <i class="far fa-star cursor-pointer text-amber-400 transition duration-100" onclick="setProductRating(4)"></i>
+                        <i class="far fa-star cursor-pointer text-amber-400 transition duration-100" onclick="setProductRating(5)"></i>
+                    </div>
+                    <p id="ratingStatusText" class="text-[10px] text-gray-400 mt-1">Klik bintang untuk menilai</p>
+                </div>
+
+                <p class="text-[11px] text-gray-500 mb-2.5 leading-relaxed">Silakan transfer sesuai nominal ke rekening resmi di bawah ini:</p>
+
+                <div class="space-y-1.5 mb-4">
+                    <div class="p-2 border border-gray-100 rounded-xl flex items-center justify-between bg-gray-50/50">
+                        <div class="flex items-center space-x-2.5">
+                            <span class="bg-blue-600 text-white font-extrabold text-[8px] md:text-[9px] px-1.5 py-0.5 rounded tracking-wider">BCA</span>
+                            <div>
+                                <p class="font-mono font-bold text-gray-800 text-xs">8291 0022 31</p>
+                                <p class="text-[9px] text-gray-400">a.n. PT Nail Art Studio</p>
+                            </div>
+                        </div>
+                        <button onclick="copyText('8291 0022 31')" class="text-pink-500 hover:text-pink-700 text-xs p-1.5"><i class="far fa-copy"></i></button>
+                    </div>
+
+                    <div class="p-2 border border-gray-100 rounded-xl flex items-center justify-between bg-gray-50/50">
+                        <div class="flex items-center space-x-2.5">
+                            <span class="bg-orange-500 text-white font-extrabold text-[8px] md:text-[9px] px-1.5 py-0.5 rounded tracking-wider">MANDIRI</span>
+                            <div>
+                                <p class="font-mono font-bold text-gray-800 text-xs">157 000 8829 11</p>
+                                <p class="text-[9px] text-gray-400">a.n. PT Nail Art Studio</p>
+                            </div>
+                        </div>
+                        <button onclick="copyText('157 000 8829 11')" class="text-pink-500 hover:text-pink-700 text-xs p-1.5"><i class="far fa-copy"></i></button>
+                    </div>
+                </div>
+
+                <div class="space-y-1.5">
+                    <button onclick="confirmPaymentSimulation()" class="w-full bg-pink-600 hover:bg-pink-700 text-white font-semibold py-2 rounded-xl text-xs transition shadow-md shadow-pink-200">
+                        Saya Sudah Transfer
+                    </button>
+                    <p class="text-[9px] text-center text-gray-400"><i class="fas fa-lock mr-1"></i>Sistem pembayaran aman & terverifikasi otomatis.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+<!-- JAMINAN KEPERCAYAAN KONSUMEN (TRUST BADGES) -->
+<section class="mt-12 mb-6 max-w-5xl mx-auto px-4">
+    <!-- Garis Pembatas Halus -->
+    <hr class="border-gray-100 mb-8">
+
+    <!-- Grid Jaminan -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+        
+        <!-- Jaminan 1: Keamanan Transaksi -->
+        <div class="flex flex-col items-center p-3 group">
+            <div class="w-12 h-12 rounded-full bg-pink-50 text-pink-500 flex items-center justify-center text-xl mb-3 group-hover:bg-pink-500 group-hover:text-white transition-all duration-300 shadow-sm">
+                <i class="fas fa-shield-alt"></i>
+            </div>
+            <h4 class="text-xs font-bold text-gray-800 tracking-wide uppercase">Transaksi 100% Aman</h4>
+            <p class="text-[10px] text-gray-400 mt-1 max-w-[180px] leading-relaxed">
+                Setiap pembayaran diverifikasi otomatis dengan sistem enkripsi QRIS & Bank resmi terpercaya.
+            </p>
+        </div>
+
+        <!-- Jaminan 2: Kualitas Premium -->
+        <div class="flex flex-col items-center p-3 group">
+            <div class="w-12 h-12 rounded-full bg-amber-50 text-amber-500 flex items-center justify-center text-xl mb-3 group-hover:bg-amber-500 group-hover:text-white transition-all duration-300 shadow-sm">
+                <i class="fas fa-award"></i>
+            </div>
+            <h4 class="text-xs font-bold text-gray-800 tracking-wide uppercase">Kualitas Terjamin</h4>
+            <p class="text-[10px] text-gray-400 mt-1 max-w-[180px] leading-relaxed">
+                Aset desain original, rapi, dan menggunakan material standar premium pilihan terbaik.
+            </p>
+        </div>
+
+        <!-- Jaminan 3: Layanan Cepat -->
+        <div class="flex flex-col items-center p-3 group">
+            <div class="w-12 h-12 rounded-full bg-emerald-50 text-emerald-500 flex items-center justify-center text-xl mb-3 group-hover:bg-emerald-500 group-hover:text-white transition-all duration-300 shadow-sm">
+                <i class="fas fa-bolt"></i>
+            </div>
+            <h4 class="text-xs font-bold text-gray-800 tracking-wide uppercase">Proses Instan</h4>
+            <p class="text-[10px] text-gray-400 mt-1 max-w-[180px] leading-relaxed">
+                Konfirmasi pesanan dan pengerjaan dilakukan secara cepat dan tepat waktu demi kepuasan Anda.
+            </p>
+        </div>
+
+        <!-- Jaminan 4: Bantuan 24/7 -->
+        <div class="flex flex-col items-center p-3 group">
+            <div class="w-12 h-12 rounded-full bg-blue-50 text-blue-500 flex items-center justify-center text-xl mb-3 group-hover:bg-blue-500 group-hover:text-white transition-all duration-300 shadow-sm">
+                <i class="fas fa-headset"></i>
+            </div>
+            <h4 class="text-xs font-bold text-gray-800 tracking-wide uppercase">Layanan Responsif</h4>
+            <p class="text-[10px] text-gray-400 mt-1 max-w-[180px] leading-relaxed">
+                Tim CS kami siap membantu menjawab pertanyaan atau kendala Anda dengan ramah dan solutif.
+            </p>
+        </div>
+
+    </div>
+
+    <!-- Teks Catatan Tambahan -->
+    <div class="mt-8 text-center bg-gray-50 rounded-xl py-2 px-4 border border-gray-100 max-w-xl mx-auto">
+        <p class="text-[10px] text-gray-500 font-medium">
+            <i class="fas fa-check-circle text-emerald-500 mr-1"></i> 
+            Telah dipercaya melayani pelanggan di seluruh <strong>Indonesia</strong> dengan tingkat kepuasan bintang 5.
+        </p>
+    </div>
+</section>
+    <footer class="bg-white border-t border-pink-100 py-3 mt-auto">
+        <div class="container mx-auto px-4 text-center text-[11px] text-gray-400">
+            &copy; 2026 NailArtStudio. Crafted beautifully for your nails.
+        </div>
+    </footer>
+
+    <script>
+        let isSmartWaOpen = false;
+
+        function toggleSmartWa() {
+            const windowEl = document.getElementById("smartWaWindow");
+            const iconEl = document.getElementById("smartWaIcon");
+            const notifDot = document.getElementById("waNotifDot");
+
+            isSmartWaOpen = !isSmartWaOpen;
+
+            if (isSmartWaOpen) {
+                // Sembunyikan dot notifikasi saat dibuka
+                if(notifDot) notifDot.classList.add("hidden");
+                
+                // Animasi Buka Jendela
+                windowEl.classList.remove("hidden");
+                setTimeout(() => {
+                    windowEl.classList.remove("opacity-0", "scale-95", "translate-y-4");
+                    windowEl.classList.add("opacity-100", "scale-100", "translate-y-0");
+                }, 10);
+                iconEl.className = "fas fa-times text-sm";
+            } else {
+                // Animasi Tutup Jendela
+                windowEl.classList.remove("opacity-100", "scale-100", "translate-y-0");
+                windowEl.classList.add("opacity-0", "scale-95", "translate-y-4");
+                
+                setTimeout(() => {
+                    windowEl.classList.add("hidden");
+                }, 300);
+                iconEl.className = "fas fa-headset";
+            }
+        }
+
+        // FUNGSI UTAMA: Otomatis Membuat Pesan Kustom Berdasarkan Pilihan Chip
+        function selectTopic(topicName) {
+            const phoneNumber = "6281400450332";
+            let customMessage = "";
+
+            if (topicName === "Tanya Stok & Katalog") {
+                customMessage = "Halo Admin HARISTORE, saya sedang melihat katalog di website dan ingin bertanya mengenai ketersediaan stok/desain terbaru.";
+            } else if (topicName === "Konfirmasi Pembayaran") {
+                customMessage = "Halo Admin HARISTORE, saya ingin mengonfirmasi pembayaran pesanan saya yang baru saja saya lakukan.";
+            } else if (topicName === "Komplain & Bantuan") {
+                customMessage = "Halo Tim Layanan HARISTORE, ada kendala dalam transaksi saya. Mohon bantuan bimbingannya.";
+            }
+
+            // Encode pesan teks agar aman dalam format URL link
+            const finalUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(customMessage)}`;
+            
+            // Buka WhatsApp di tab baru
+            window.open(finalUrl, '_blank');
+
+            // Tutup kembali jendela widget
+            toggleSmartWa();
+        }
+       
+        // Jalankan fungsi pop-up saat seluruh komponen DOM siap
+        document.addEventListener("DOMContentLoaded", () => {
+            initWhatsAppPopup();
+        });
+        // LOGIKA KONTROL SLIDER UTAMA BANNER
+        let currentSlideIndex = 0;
+        let slideTimer = null;
+
+        function showSlides(index) {
+            const slides = document.getElementsByClassName("slide-item");
+            const dots = document.getElementById("slideDots").children;
+
+            // Jika index melewati batas akhir, balik ke slide pertama
+            if (index >= slides.length) { currentSlideIndex = 0; }
+            // Jika index kurang dari 0, balik ke slide paling terakhir
+            if (index < 0) { currentSlideIndex = slides.length - 1; }
+
+            // Jalankan perulangan efek transisi CSS (Fade In / Fade Out)
+            for (let i = 0; i < slides.length; i++) {
+                if (i === currentSlideIndex) {
+                    slides[i].classList.remove("opacity-0", "pointer-events-none");
+                    slides[i].classList.add("opacity-100");
+                    // Aktifkan warna dot indikator
+                    dots[i].className = "w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-white transition-all duration-300 transform scale-125";
+                } else {
+                    slides[i].classList.remove("opacity-100");
+                    slides[i].classList.add("opacity-0", "pointer-events-none");
+                    // Redupkan warna dot indikator lain
+                    dots[i].className = "w-1.5 h-1.5 md:w-2 md:h-2 rounded-full bg-white/50 transition-all duration-300";
+                }
+            }
+        }
+
+        // Fungsi ketika tombol panah diklik manual
+        function moveSlide(step) {
+            clearInterval(slideTimer); // Hentikan sementara auto-play
+            currentSlideIndex += step;
+            showSlides(currentSlideIndex);
+            startAutoSlide(); // Jalankan kembali auto-play
+        }
+
+        // Fungsi ketika titik kecil indikator di klik langsung
+        function jumpToSlide(slideNum) {
+            clearInterval(slideTimer);
+            currentSlideIndex = slideNum;
+            showSlides(currentSlideIndex);
+            startAutoSlide();
+        }
+
+        // Fungsi penggerak slide otomatis berkala
+        function startAutoSlide() {
+            slideTimer = setInterval(() => {
+                currentSlideIndex++;
+                showSlides(currentSlideIndex);
+            }, 4000); // Gambar berganti otomatis setiap 4 detik sekali
+        }
+
+        // HUBUNGKAN KE SYSTEM INITIAL LOAD BAWAAN ANDA
+        // Perbarui kode DOMContentLoaded milik Anda dengan menyisipkan pemanggilan startAutoSlide
+        document.addEventListener("DOMContentLoaded", () => {
+            if (typeof renderCategories === "function") renderCategories();
+            if (typeof renderGallery === "function") renderGallery();
+            
+            // Aktifkan slide otomatis saat web pertama kali terbuka
+            startAutoSlide();
+        });
+      // FUNGSI UNTUK DROPDOWN PENGUMUMAN
+        function toggleAnnounceMenu(event) {
+            event.stopPropagation();
+            const dropdown = document.getElementById("announceDropdown");
+            dropdown.classList.toggle("hidden");
+        }
+
+        // MENUTUP DROPDOWN JIKA KLIK DI LUAR ELEMEN (Perbarui script klik global Anda)
+        document.addEventListener("click", function (event) {
+            const dropdown = document.getElementById("announceDropdown");
+            const btnMenu = document.getElementById("btnAnnounceMenu");
+            
+            if (dropdown && !dropdown.classList.contains("hidden")) {
+                if (!dropdown.contains(event.target) && event.target !== btnMenu && !btnMenu.contains(event.target)) {
+                    dropdown.classList.add("hidden");
+                }
+            }
+        });
+      
+      
+        // DATA DEFAULT (Hanya dipakai jika localStorage kosong)
+        const defaultNailArtData = [
+            { id: 1, title: "Soft Pastel Marble", category: "Minimalist", price: 75000, rating: 4.8, totalRatingsCount: 120, views: 1200, image: "https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&q=80&w=500" },
+            { id: 2, title: "Glitz & Glam Gold", category: "Glitter", price: 95000, rating: 4.9, totalRatingsCount: 85, views: 850, image: "https://images.unsplash.com/photo-1632345031435-8797b2d58045?auto=format&fit=crop&q=80&w=500" },
+            { id: 3, title: "Cherry Blossom French", category: "Floral", price: 85000, rating: 4.7, totalRatingsCount: 210, views: 2100, image: "https://images.unsplash.com/photo-1607779097040-26e80aa78e66?auto=format&fit=crop&q=80&w=500" },
+            { id: 4, title: "Cyber Y2K Chrome", category: "Y2K", price: 110000, rating: 5.0, totalRatingsCount: 340, views: 3400, image: "https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&q=80&w=500" },
+            { id: 5, title: "Elegant Emerald Studs", category: "Luxury", price: 125000, rating: 4.6, totalRatingsCount: 92, views: 920, image: "https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&q=80&w=500" },
+            { id: 6, title: "Classic Red Velvet", category: "Minimalist", price: 70000, rating: 4.9, totalRatingsCount: 150, views: 1500, image: "https://images.unsplash.com/photo-1632345031435-8797b2d58045?auto=format&fit=crop&q=80&w=500" }
+        ];
+
+        // Perbaikan: Sinkronisasi State Menggunakan LocalStorage agar data tidak hilang saat refresh
+        let nailArtData = JSON.parse(localStorage.getItem('nailArtData')) || defaultNailArtData;
+        let transactionHistory = JSON.parse(localStorage.getItem('transactionHistory')) || [];
+
+        const categories = ["All", "Minimalist", "Glitter", "Floral", "Y2K", "Luxury"];
+        let currentCategory = "All";
+        let searchQuery = "";
+        let selectedProduct = null;
+        let selectedRatingValue = 0;
+        let isDashboardView = false;
+        const ADMIN_PASSWORD = "admin123";
+
+        const grid = document.getElementById("nailArtGrid");
+        const categoryContainer = document.getElementById("categoryContainer");
+        const searchInput = document.getElementById("searchInput");
+        const galleryTitle = document.getElementById("galleryTitle");
+        const itemCount = document.getElementById("itemCount");
+        const paymentModal = document.getElementById("paymentModal");
+
+        function formatRupiah(num) {
+            return 'Rp ' + num.toLocaleString('id-ID');
+        }
+
+        // Perbaikan: Fungsi Helper Format Angka Views ke "k" (contoh: 1200 menjadi 1.2k)
+        function formatViews(num) {
+            if (num >= 1000) {
+                return (num / 1000).toFixed(1).replace('.0', '') + 'k';
+            }
+            return num.toString();
+        }
+
+        function saveDataToStorage() {
+            localStorage.setItem('nailArtData', JSON.stringify(nailArtData));
+            localStorage.setItem('transactionHistory', JSON.stringify(transactionHistory));
+        }
+
+        function renderCategories() {
+            categoryContainer.innerHTML = categories.map(cat => `
+                <button onclick="setCategory('${cat}')" 
+                    class="px-4 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 shadow-sm whitespace-nowrap snap-center
+                    ${currentCategory === cat ? 'bg-pink-500 text-white ring-2 ring-pink-200' : 'bg-white text-gray-600 hover:bg-pink-100'}">
+                    ${cat}
+                </button>
+            `).join('');
+        }
+
+        function renderGallery() {
+          
+            const filteredData = nailArtData.filter(item => {
+                const matchesCategory = currentCategory === "All" || item.category === currentCategory;
+                const matchesSearch = item.title.toLowerCase().includes(searchQuery.toLowerCase());
+                return matchesCategory && matchesSearch;
+            });
+
+            itemCount.textContent = `${filteredData.length} Desain`;
+            galleryTitle.textContent = currentCategory === "All" ? "Semua Desain" : `Kategori: ${currentCategory}`;
+
+            grid.innerHTML = filteredData.map(item => `
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 border border-pink-100 group cursor-pointer flex flex-col justify-between relative">
+                    
+                    <button onclick="deleteProduct(event, ${item.id})" 
+                        class="absolute top-2 right-2 z-10 bg-red-500 hover:bg-red-600 text-white w-6 h-6 rounded-full flex items-center justify-center shadow-md transition opacity-100 md:opacity-0 md:group-hover:opacity-100 duration-200"
+                        title="Hapus Desain">
+                        <i class="fas fa-trash text-[10px]"></i>
+                    </button>
+                    
+                    <div onclick="openPaymentModal(${item.id})">
+                        <div class="relative aspect-square overflow-hidden bg-gray-100">
+                            <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover md:group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-2 left-2 bg-white/90 backdrop-blur-sm text-[8px] md:text-[9px] font-bold px-2 py-0.5 rounded-full text-pink-600 uppercase tracking-wide">
+                                ${item.category}
+                            </span>
+                        </div>
+                        <div class="p-2.5 md:p-3.5">
+                            <h4 class="font-bold text-xs md:text-sm text-gray-800 line-clamp-1 mb-0.5">${item.title}</h4>
+                            <p class="text-pink-600 font-bold text-xs md:text-sm">${formatRupiah(item.price)}</p>
+                        </div>
+                    </div>
+                    <div onclick="openPaymentModal(${item.id})" class="px-2.5 pb-2.5 md:px-3.5 md:pb-3.5 flex justify-between items-center text-[10px] text-gray-400 border-t border-gray-50 pt-2 mx-2 mb-0.5">
+                        <span class="text-amber-500 font-bold flex items-center">
+                            <i class="fas fa-star mr-1 text-[9px]"></i>${item.rating.toFixed(1)} 
+                            <span class="text-gray-400 font-normal ml-0.5">(${item.totalRatingsCount || 0})</span>
+                        </span>
+                        <span><i class="fas fa-eye mr-1 text-[9px]"></i>${formatViews(item.views)}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderDashboard() {
+            document.getElementById("dashProducts").textContent = nailArtData.length;
+            document.getElementById("dashOrders").textContent = transactionHistory.length;
+            
+            const totalRevenue = transactionHistory.reduce((sum, item) => sum + item.price, 0);
+            document.getElementById("dashRevenue").textContent = formatRupiah(totalRevenue);
+
+            const tableBody = document.getElementById("orderTableBody");
+            
+            if(transactionHistory.length === 0) {
+                tableBody.innerHTML = `<tr><td colspan="5" class="text-center py-6 text-gray-400 italic font-medium text-xs"><i class="fas fa-inbox block text-xl mb-1 text-gray-300"></i>Belum ada pesanan masuk</td></tr>`;
+                return;
+            }
+
+            tableBody.innerHTML = transactionHistory.map(order => `
+                <tr class="hover:bg-pink-50/20 transition text-[11px] md:text-xs">
+                    <td class="py-3 px-4 font-mono text-pink-600 font-bold">${order.id}</td>
+                    <td class="py-3 px-4 font-medium">${order.title}</td>
+                    <td class="py-3 px-4 font-semibold">${formatRupiah(order.price)}</td>
+                    <td class="py-3 px-4"><span class="bg-gray-100 text-gray-700 text-[9px] font-bold px-1.5 py-0.5 rounded">${order.method}</span></td>
+                    <td class="py-3 px-4"><span class="bg-green-100 text-green-700 text-[9px] font-bold px-2 py-0.5 rounded-full"><i class="fas fa-check-circle mr-1"></i>${order.status}</span></td>
+                </tr>
+            `).reverse().join('');
+        }
+
+        function handleInitialProductSubmit(event) {
+            event.preventDefault();
+            const title = document.getElementById("inputTitle").value;
+            const category = document.getElementById("inputCategory").value;
+            const price = parseInt(document.getElementById("inputPrice").value);
+            const image = document.getElementById("inputImage").value;
+
+            const newId = nailArtData.length > 0 ? Math.max(...nailArtData.map(p => p.id)) + 1 : 1;
+            
+            nailArtData.push({
+                id: newId, title, category, price,
+                rating: 0.0, totalRatingsCount: 0, views: 0, image
+            });
+            
+            saveDataToStorage();
+            document.getElementById("addProductForm").reset();
+            alert(`Produk "${title}" sukses ditambahkan ke dalam katalog!`);
+            renderDashboard();
+            renderGallery();
+        }
+
+        function deleteProduct(event, productId) {
+            event.stopPropagation(); 
+            const passwordCheck = prompt("Masukkan Password Admin untuk menghapus produk:");
+            if (passwordCheck !== ADMIN_PASSWORD) {
+                if (passwordCheck !== null) alert("Password Salah! Akses ditolak.");
+                return;
+            }
+
+            const product = nailArtData.find(p => p.id === productId);
+            if (!product) return;
+
+            if (confirm(`Apakah Anda yakin ingin menghapus desain "${product.title}"?`)) {
+                nailArtData = nailArtData.filter(item => item.id !== productId);
+                saveDataToStorage();
+                renderGallery();
+                renderDashboard();
+            }
+        }
+
+        function openPaymentModal(productId) {
+            selectedProduct = nailArtData.find(item => item.id === productId);
+            if (!selectedProduct) return;
+
+            // Tambahkan simulasi view bertambah saat produk di-klik
+            selectedProduct.views += 1;
+            saveDataToStorage();
+
+            document.getElementById("modalProductImg").src = selectedProduct.image;
+            document.getElementById("modalProductTitle").textContent = selectedProduct.title;
+            document.getElementById("modalProductCategory").textContent = selectedProduct.category;
+            document.getElementById("modalProductPrice").textContent = formatRupiah(selectedProduct.price);
+
+            resetModalStars();
+            paymentModal.classList.remove("hidden");
+        }
+
+        function toggleView() {
+            if (!isDashboardView) {
+                const accessPassword = prompt("Masukkan Password Hak Akses Admin:");
+                if (accessPassword === null) return;
+                if (accessPassword !== ADMIN_PASSWORD) {
+                    alert("Akses Ditolak! Password salah.");
+                    return;
+                }
+            }
+
+            isDashboardView = !isDashboardView;
+            updateViewUI();
+        }
+
+        // Perbaikan: Fungsi Refactor untuk merender UI Berdasarkan State Halaman Aktif
+        function updateViewUI() {
+            const catalog = document.getElementById("catalogView");
+            const dashboard = document.getElementById("dashboardView");
+            const btnText = document.getElementById("btnText");
+            const searchWrapper = document.getElementById("searchWrapper");
+
+            if (isDashboardView) {
+                catalog.classList.add("hidden");
+                dashboard.classList.remove("hidden");
+                searchWrapper.classList.add("invisible");
+                btnText.textContent = "Lihat Katalog Toko";
+                renderDashboard();
+            } else {
+                catalog.classList.remove("hidden");
+                dashboard.classList.add("hidden");
+                searchWrapper.classList.remove("invisible");
+                btnText.textContent = "Dashboard Admin";
+                renderGallery();
+            }
+        }
+
+        function closePaymentModal() {
+            paymentModal.classList.add("hidden");
+            selectedProduct = null;
+            renderGallery(); // Render ulang katalog untuk memperbarui jumlah view terbaru
+        }
+
+        function setProductRating(ratingValue) {
+            selectedRatingValue = ratingValue;
+            const stars = document.querySelectorAll("#starRatingContainer i");
+            const statusText = document.getElementById("ratingStatusText");
+            
+            stars.forEach((star, index) => {
+                if (index < ratingValue) {
+                    star.classList.remove("far");
+                    star.classList.add("fas");
+                } else {
+                    star.classList.remove("fas");
+                    star.classList.add("far");
+                }
+            });
+
+            statusText.textContent = `Anda memilih rating: ${ratingValue} Bintang`;
+            statusText.classList.remove("text-gray-400");
+            statusText.classList.add("text-pink-600", "font-bold");
+        }
+
+        function resetModalStars() {
+            selectedRatingValue = 0;
+            const stars = document.querySelectorAll("#starRatingContainer i");
+            const statusText = document.getElementById("ratingStatusText");
+            stars.forEach(star => {
+                star.classList.remove("fas");
+                star.classList.add("far");
+            });
+            statusText.textContent = "Klik bintang untuk menilai";
+            statusText.classList.remove("text-pink-600", "font-bold");
+            statusText.classList.add("text-gray-400");
+        }
+
+        function confirmPaymentSimulation() {
+            if (!selectedProduct) return;
+
+            if (selectedRatingValue > 0) {
+                let currentTotalScore = selectedProduct.rating * selectedProduct.totalRatingsCount;
+                selectedProduct.totalRatingsCount += 1;
+                selectedProduct.rating = (currentTotalScore + selectedRatingValue) / selectedProduct.totalRatingsCount;
+            }
+
+            const randomInvoice = "INV-" + Math.floor(10000 + Math.random() * 90000);
+            const methods = ["BCA", "Mandiri"];
+            const randomMethod = methods[Math.floor(Math.random() * methods.length)];
+
+            transactionHistory.push({
+                id: randomInvoice, title: selectedProduct.title, price: selectedProduct.price,
+                method: randomMethod, status: "Selesai"
+            });
+
+            saveDataToStorage();
+
+            alert(`Terima kasih! Pembayaran untuk "${selectedProduct.title}" berhasil. ` + 
+                  (selectedRatingValue > 0 ? `Rating ${selectedRatingValue} bintang disimpan.` : ""));
+            
+            closePaymentModal();
+            renderGallery();
+            renderDashboard();
+        }
+
+        function copyText(text) {
+            navigator.clipboard.writeText(text);
+            alert("Nomor rekening berhasil disalin: " + text);
+        }
+
+        // Perbaikan: Fungsi resetToCatalog diperbaiki agar langsung me-reset ke halaman katalog asli
+        function resetToCatalog() {
+            isDashboardView = false;
+            updateViewUI();
+        }
+
+        function setCategory(cat) {
+            currentCategory = cat;
+            renderCategories();
+            renderGallery();
+        }
+
+        searchInput.addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            renderGallery();
+        });
+
+        // RUN ENGINE
+        renderCategories();
+        renderGallery();
+    </script>
+    
+    <!-- MODAL POP-UP SAAT BUKA WEBSITE (NEW) -->
+    <div id="welcomePromoModal" class="fixed inset-0 z-50 overflow-y-auto hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 transition-all duration-300">
+        <div class="bg-white rounded-3xl max-w-sm w-full overflow-hidden shadow-2xl transform scale-95 opacity-0 transition-all duration-500 relative border border-pink-100" id="welcomeModalContent">
+            
+            <!-- Tombol Close Sudut Kanan Atas -->
+            <button onclick="closeWelcomeModal()" class="absolute top-3 right-3 z-10 bg-black/20 text-white hover:bg-black/40 w-8 h-8 rounded-full flex items-center justify-center text-sm transition">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <!-- Bagian Atas / Banner Visual -->
+            <div class="bg-gradient-to-br from-pink-500 via-rose-500 to-amber-400 p-6 text-white text-center relative overflow-hidden pt-10">
+                <div class="absolute -left-8 -bottom-8 w-24 h-24 bg-white/10 rounded-full blur-md"></div>
+                <div class="absolute -right-8 -top-8 w-24 h-24 bg-white/10 rounded-full blur-md"></div>
+                
+                <div class="w-16 h-16 bg-white text-pink-500 rounded-2xl flex items-center justify-center text-3xl mx-auto shadow-lg mb-3 animate-bounce">
+                    <i class="fas fa-gift"></i>
+                </div>
+                <h3 class="text-xl font-black tracking-wide">WELCOME BONUS! ✨</h3>
+                <p class="text-xs text-white/90 mt-1">Spesial untuk kunjungan pertamamu hari ini</p>
+            </div>
+
+            <!-- Bagian Konten / Detail Promo -->
+            <div class="p-6 text-center">
+                <p class="text-sm text-gray-600 leading-relaxed">
+                    Gunakan kode voucher di bawah ini saat konfirmasi pembayaran untuk mendapatkan potongan langsung sebesar:
+                </p>
+                
+                <div class="my-4 p-2 bg-pink-50 border-2 border-dashed border-pink-300 rounded-2xl relative group">
+                    <span class="absolute -top-2.5 left-4 bg-white px-2 text-[10px] font-bold text-pink-500 uppercase tracking-wider">Kode Voucher</span>
+                    <div class="flex justify-between items-center px-2 py-1">
+                        <span class="font-mono font-black text-lg text-gray-800 tracking-wider">CANTIK2026</span>
+                        <button onclick="copyVoucherAndNotify('CANTIK2026')" class="bg-pink-600 hover:bg-pink-700 text-white text-xs font-bold px-3 py-1.5 rounded-xl transition shadow-md shadow-pink-100 flex items-center space-x-1">
+                            <i class="far fa-copy"></i>
+                            <span>Salin</span>
+                        </button>
+                    </div>
+                </div>
+
+                <p class="text-[10px] text-gray-400 mb-5"><i class="fas fa-info-circle mr-1"></i>Berlaku untuk semua jenis model & kategori kuku palsu.</p>
+
+                <!-- Tombol Aksi Utama -->
+                <button onclick="closeWelcomeModal()" class="w-full bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-bold py-3 rounded-xl text-sm transition shadow-lg shadow-pink-200 tracking-wide">
+                    Mulai Belanja Sekarang
+                </button>
+            </div>
+        </div>
+    </div>
+    <script>
+      // FUNGSI POP-UP OTOMATIS SAAT BUKA WEBSITE
+        window.addEventListener("DOMContentLoaded", () => {
+            const modal = document.getElementById("welcomePromoModal");
+            const content = document.getElementById("welcomeModalContent");
+
+            // Munculkan modal otomatis dalam waktu 1 detik setelah halaman termuat
+            setTimeout(() => {
+                if (modal && content) {
+                    modal.classList.remove("hidden");
+                    // Efek animasi transisi membesar dan memudar masuk
+                    setTimeout(() => {
+                        content.classList.remove("scale-95", "opacity-0");
+                        content.classList.add("scale-100", "opacity-100");
+                    }, 50);
+                }
+            }, 1000); 
+        });
+
+        // FUNGSI TUTUP MODAL WELCOME
+        function closeWelcomeModal() {
+            const modal = document.getElementById("welcomePromoModal");
+            const content = document.getElementById("welcomeModalContent");
+            
+            if (modal && content) {
+                content.classList.remove("scale-100", "opacity-100");
+                content.classList.add("scale-95", "opacity-0");
+                setTimeout(() => {
+                    modal.classList.add("hidden");
+                }, 300);
+            }
+        }
+
+        // SALIN VOUCHER KHUSUS DARI POP-UP
+        function copyVoucherAndNotify(code) {
+            navigator.clipboard.writeText(code);
+            alert(`Kupon "${code}" berhasil disalin! Masukkan kode ini saat melakukan pembelian.`);
+        }
+
+        // MENUTUP MODAL JIKA AREA BLACKOUT (LUAR MODAL) DIKLIK
+        document.getElementById("welcomePromoModal").addEventListener("click", function(e) {
+            if (e.target === this) {
+                closeWelcomeModal();
+            }
+        });
+    </script>
+<!-- WIDGET SIMULASI WHATSAPP CHAT PREMUM -->
+<div class="fixed bottom-6 right-6 z-50 flex flex-col items-end font-sans">
+    
+    <!-- Jendela Utama Kotak Chat (Awalnya Tersembunyi) -->
+    <div id="waChatWindow" class="hidden opacity-0 scale-95 transition-all duration-300 origin-bottom-right bg-white w-[320px] rounded-2xl shadow-2xl border border-gray-100 overflow-hidden mb-4">
+        
+        <!-- Bagian Atas / Header Jendela -->
+        <div class="bg-gradient-to-r from-emerald-500 to-teal-600 p-4 text-white relative">
+            <button onclick="toggleWaWindow()" class="absolute top-4 right-4 text-white/80 hover:text-white transition">
+                <i class="fas fa-times text-sm"></i>
+            </button>
+            <div class="flex items-center space-x-3">
+                <div class="relative">
+                    <!-- Foto Profil CS Simpel -->
+                    <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center border border-white/40 text-lg">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <!-- Indikator Online Hijau -->
+                    <span class="absolute bottom-0 right-0 w-3 h-3 bg-emerald-400 border-2 border-emerald-500 rounded-full"></span>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold tracking-wide">Customer Service</h4>
+                    <p class="text-[10px] text-emerald-100 flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 bg-emerald-300 rounded-full inline-block animate-pulse"></span>
+                        Online • Siap Membantu
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bagian Tengah / Isi Pesan Simulasi -->
+        <div class="p-4 bg-gray-50 h-32 overflow-y-auto space-y-3 flex flex-col justify-end">
+            <div class="bg-white p-2.5 rounded-xl rounded-tl-none shadow-sm max-w-[85%] border border-gray-100">
+                <p class="text-[11px] text-gray-400 font-bold">Haristore Bot</p>
+                <p class="text-xs text-gray-700 mt-0.5 leading-relaxed">Halo Kak! Selamat datang di HARISTORE. Ada yang bisa kami bantu mengenai detail produk atau promo hari ini? 😊</p>
+            </div>
+    </button>
+</div>
+</html>
